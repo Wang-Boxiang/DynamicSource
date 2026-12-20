@@ -106,7 +106,7 @@
       <li><b>Source.</b> A loudspeaker on a linear rail parallel to the window, 0.95 m away, travelling between −1000 and +1000 mm.</li>
       <li><b>Methods.</b> <i>Fixed filter</i>: one control filter trained with the source at the centre. <i>Adaptive</i>: multichannel adjoint LMS, starting from zero when the source starts moving.
         <i>SFANC</i>: a bank of 11 pre-trained filters (one per 200 mm of rail); a neural network listening to the reference microphones selects one every 0.25 s.
-        Without prediction it selects the filter for where the source was heard; with prediction it selects the filter for where the source will be 0.25 s later,
+        <i>SFANC without prediction</i> selects the filter for where the source was heard; <i>predictive spatial SFANC</i> selects the filter for where the source will be 0.25 s later,
         which covers the time until the filter is actually in use.</li>
       <li><b>Audio.</b> Pressure at the selected monitoring microphone, band-passed 200–800 Hz (the control band), all clips with the same gain. Nothing else is processed.</li>
       <li><b>Numbers.</b> Reduction = ratio of 200–800 Hz energy with ANC off and on, integrated uniformly over the motion. Each method is compared with the ANC-off run of the same day.</li>
