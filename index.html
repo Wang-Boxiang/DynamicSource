@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Position-predictive SFANC demo</title>
+<meta name="description" content="Listen to active noise control of a moving noise source through an open window: recordings at six monitoring microphones, five control methods.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <p class="eyebrow">Interactive demo · measured recordings</p>
+  <h1>Position-predictive selective fixed-filter ANC for a moving noise source</h1>
+  <p class="lede">A loudspeaker moves along a rail outside an open window. Six control loudspeakers in the window frame cancel the noise inside.
+    Pick a noise, a trajectory and a microphone, then switch between control methods while it plays: every clip is aligned to the moment the source starts moving.</p>
+  <p class="links">
+    <span class="chip soon" title="Link will be added">Paper (coming soon)</span>
+    <a class="chip" href="https://github.com/Wang-Boxiang/DynamicSource" title="Code will be released in this repository">GitHub repository</a>
+    <a class="chip" href="#video">Video</a>
+    <a class="chip" href="#results">All results</a>
+    <a class="chip" href="#notes">How it was recorded</a>
+  </p>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-label="Choose a recording">
+    <div class="row">
+      <div class="group">
+        <h2>Noise</h2>
+        <div id="noiseButtons" class="seg" role="group" aria-label="Noise"></div>
+      </div>
+      <div class="group">
+        <h2>Source trajectory</h2>
+        <div id="trajButtons" class="seg" role="group" aria-label="Trajectory"></div>
+        <p id="trajNote" class="hint"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card stage">
+      <div class="stagehead">
+        <h2>Set-up, seen from above</h2>
+        <p class="hint">Click a monitoring microphone (M1–M6) to listen there.</p>
+      </div>
+      <svg id="scene" viewBox="0 0 1000 740" role="img" aria-label="Top view of the rail, the window and the microphones"></svg>
+      <div class="microw"><span>Listen at</span><div id="micButtons" class="seg" role="group" aria-label="Monitoring microphone"></div></div>
+      <p id="classLine" class="classline" aria-live="off"></p>
+      <p class="hint">The filter bank has 11 filters, one per 200 mm of rail: the filled cell is the filter in use, the outlined cell is where the source is.
+        Drawn to scale along the rail; microphone positions are approximate (M4 is below and M5 above the window axis). The monitoring microphones are not used by the controller.</p>
+    </div>
+
+    <div class="card side">
+      <h2>Control method</h2>
+      <div id="methodButtons" class="methods" role="group" aria-label="Control method"></div>
+
+      <div class="transport">
+        <button id="play" class="play" aria-label="Play">▶</button>
+        <div class="scrubwrap">
+          <input id="scrub" type="range" min="0" max="1" step="0.01" value="0" aria-label="Position in the recording">
+          <div class="timeline"><span id="tNow">0.0 s</span><span id="tStatus"></span><span id="tDur"></span></div>
+        </div>
+      </div>
+      <div class="opts">
+        <label><input id="loop" type="checkbox" checked> Loop</label>
+        <label class="vol">Volume <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"></label>
+        <span id="muted" class="badge" hidden>muted (test mode)</span>
+      </div>
+      <p class="hint">Keys: space = play / pause, 1–5 = method. All clips share one gain, so what you hear is the real difference in level.
+        Use headphones or loudspeakers that reach down to 200 Hz.</p>
+
+      <h2 class="mt">Reduction at <span id="micName">M6</span></h2>
+      <div id="bars" class="bars"></div>
+      <p id="accLine" class="hint"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="charthead">
+      <h2>Level at <span id="micName2">M6</span> over time</h2>
+      <p id="levelNow" class="hint"></p>
+    </div>
+    <svg id="chart" viewBox="0 0 1000 280" role="img" aria-label="Sound pressure level over time for each method"></svg>
+    <p class="hint">200–800 Hz level in 0.25 s steps. The highlighted line is the method you are listening to; the text above the chart gives the step at the playback position.
+      Each method is a separate recording, so a single step can differ by about 1 dB by chance, and SFANC selects its first filter shortly after the source starts moving.
+      Reductions over the whole run are in the bars and in the table below.</p>
+  </section>
+
+  <section class="card" id="results">
+    <h2>All results</h2>
+    <p class="hint">Reduction against ANC off, mean over the six monitoring microphones M1–M6, 200–800 Hz, from the start of the motion to the stop.
+      Click a row to load it.</p>
+    <div class="tablewrap"><table id="table"></table></div>
+  </section>
+
+  <section class="card" id="video">
+    <h2>Video</h2>
+    <p class="hint">A video of the rig running the four methods will be added here.</p>
+  </section>
+
+  <section class="card" id="notes">
+    <h2>How it was recorded</h2>
+    <ul class="notes">
+      <li><b>Rig.</b> A 60 × 40 cm window opening in a 1.5 × 1.2 × 0.9 m enclosure. Four reference microphones outside the window, six control loudspeakers in the frame,
+        six error microphones just inside, and six monitoring microphones (M1–M6) further inside that are not used by the controller. Sampling rate 13 kHz.</li>
+      <li><b>Source.</b> A loudspeaker on a linear rail parallel to the window, 0.95 m away, travelling between −1000 and +1000 mm.</li>
+      <li><b>Methods.</b> <i>Fixed filter</i>: one control filter trained with the source at the centre. <i>Adaptive</i>: multichannel adjoint LMS, starting from zero when the source starts moving.
+        <i>SFANC</i>: a bank of 11 pre-trained filters (one per 200 mm of rail); a neural network listening to the reference microphones selects one every 0.25 s.
+        Without prediction it selects the filter for where the source was heard; with prediction it selects the filter for where the source will be 0.25 s later,
+        which covers the time until the filter is actually in use.</li>
+      <li><b>Audio.</b> Pressure at the selected monitoring microphone, band-passed 200–800 Hz (the control band), all clips with the same gain. Nothing else is processed.</li>
+      <li><b>Numbers.</b> Reduction = ratio of 200–800 Hz energy with ANC off and on, integrated uniformly over the motion. Each method is compared with the ANC-off run of the same day.</li>
+      <li><b>Dates.</b> ANC off and both SFANC methods were recorded on <span id="dateA"></span>; the fixed filter and the adaptive controller on <span id="dateB"></span>, with the rig unchanged
+        (channel, alignment and static checks agreed on both days). One recording per condition, none selected.</li>
+      <li><b>Real noises.</b> Engine, aircraft, motorbike and SUV pass-by recordings, band-limited to 200–800 Hz before playback, source moving at 400 mm/s.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Demo page for the paper “Position-predictive selective fixed-filter active noise control for a moving noise source behind an open window” (working title).</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
