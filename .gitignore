@@ -1,0 +1,5 @@
+# first publication: the static site only
+build/
+preview/
+PUBLISH_NOTES.md
+.claude/
