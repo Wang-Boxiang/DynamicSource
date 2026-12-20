@@ -1,4 +1,4 @@
-/* Position-predictive SFANC demo. Plain JavaScript, no dependencies. Data: data/demo.json and data/audio/<condition>/<method>_M<k>.mp3 */
+/* Predictive spatial SFANC demo. Plain JavaScript, no dependencies. Data: data/demo.json and data/audio/<condition>/<method>_M<k>.mp3 */
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
