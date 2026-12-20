@@ -1,6 +1,6 @@
-﻿# Position-predictive SFANC for a moving noise source — demo
+# Predictive spatial SFANC for a moving noise source — demo
 
-Interactive demo for the paper “Position-predictive selective fixed-filter active noise control for a moving noise source
+Interactive demo for the paper “Predictive spatial selective fixed-filter active noise control for a moving noise source
 behind an open window” (working title).
 
 **Demo page:** <https://wang-boxiang.github.io/DynamicSource/>
