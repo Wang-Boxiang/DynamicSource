@@ -14,8 +14,8 @@ five control methods while the recording plays:
 | ANC off | no control |
 | Fixed filter | one control filter, trained with the source at the centre of the rail |
 | Adaptive | multichannel adjoint LMS, starting from zero when the source starts moving |
-| SFANC, no prediction | a network selects one of 11 pre-trained filters for where the source was heard |
-| SFANC, with prediction | the network selects the filter for where the source will be 0.25 s later |
+| SFANC without prediction | a network selects one of 11 pre-trained filters for where the source was heard |
+| Predictive spatial SFANC | the network selects the filter for where the source will be 0.25 s later |
 
 The schematic shows the source moving along the rail and the filter in use; the chart and the table give the measured levels and reductions.
 

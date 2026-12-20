@@ -7,8 +7,8 @@
     { id: 'off', name: 'ANC off', desc: 'control loudspeakers silent', color: '--m-off' },
     { id: 'fix5', name: 'Fixed filter', desc: 'one filter, trained with the source at the centre', color: '--m-fix5' },
     { id: 'adapt', name: 'Adaptive LMS', desc: 'adapts from zero while the source moves', color: '--m-adapt' },
-    { id: 'nopred', short: 'No prediction', name: 'SFANC, no prediction', desc: 'picks the filter for where the source was heard', color: '--m-nopred' },
-    { id: 'pred', short: 'With prediction', name: 'SFANC with prediction', desc: 'picks the filter for where the source will be', color: '--m-pred' },
+    { id: 'nopred', short: 'Without prediction', name: 'SFANC without prediction', desc: 'picks the filter for where the source was heard', color: '--m-nopred' },
+    { id: 'pred', short: 'Predictive spatial', name: 'Predictive spatial SFANC', desc: 'picks the filter for where the source will be', color: '--m-pred' },
   ];
   const NOISE = { white: 'White noise', engine: 'Engine', aircraft: 'Aircraft', motorbike: 'Motorbike', suv: 'SUV pass-by' };
   const TRAJ = {
@@ -248,7 +248,7 @@
         + `<span class="val">${v.toFixed(1).replace('-', '−')} dB</span>`;
       box.append(row);
     }
-    const mean = METHODS.slice(1).map((m) => `${m.name.replace('SFANC, no prediction', 'no prediction').replace('SFANC with prediction', 'with prediction')} ${cond.reduction[m.id].mean.toFixed(1).replace('-', '−')}`).join(' · ');
+    const mean = METHODS.slice(1).map((m) => `${m.short || m.name} ${cond.reduction[m.id].mean.toFixed(1).replace('-', '−')}`).join(' · ');
     const a = cond.accuracy[state.method];
     $('accLine').innerHTML = `Mean over M1–M6 (dB): ${mean}.` + (a ? `<br>In this run the filter in use matched the source position ${Math.round(a.right_time)} % of the time (${a.decisions} decisions).` : '');
   }
