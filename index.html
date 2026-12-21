@@ -72,6 +72,7 @@
       <h2 class="mt">Reduction at <span id="micName">M6</span></h2>
       <div id="bars" class="bars"></div>
       <p id="accLine" class="hint"></p>
+      <p class="hint">Reduction = how far the 200–800 Hz sound pressure level drops against ANC off, in dB. The levels are unweighted (no A-weighting, so these are not dB(A) values).</p>
     </div>
   </section>
 
@@ -81,14 +82,14 @@
       <p id="levelNow" class="hint"></p>
     </div>
     <svg id="chart" viewBox="0 0 1000 280" role="img" aria-label="Sound pressure level over time for each method"></svg>
-    <p class="hint">200–800 Hz level in 0.25 s steps. The highlighted line is the method you are listening to; the text above the chart gives the step at the playback position.
+    <p class="hint">Unweighted sound pressure level of the 200–800 Hz band, in dB re 20 µPa (no A-weighting), in 0.25 s steps. The highlighted line is the method you are listening to; the text above the chart gives the step at the playback position.
       Each method is a separate recording, so a single step can differ by about 1 dB by chance, and SFANC selects its first filter shortly after the source starts moving.
       Reductions over the whole run are in the bars and in the table below.</p>
   </section>
 
   <section class="card" id="results">
     <h2>All results</h2>
-    <p class="hint">Reduction against ANC off, mean over the six monitoring microphones M1–M6, 200–800 Hz, from the start of the motion to the stop.
+    <p class="hint">Reduction against ANC off in dB (drop of the unweighted 200–800 Hz level, not dB(A)), mean over the six monitoring microphones M1–M6, from the start of the motion to the stop.
       Click a row to load it.</p>
     <div class="tablewrap"><table id="table"></table></div>
   </section>
@@ -109,7 +110,8 @@
         <i>SFANC without prediction</i> selects the filter for where the source was heard; <i>predictive spatial SFANC</i> selects the filter for where the source will be 0.25 s later,
         which covers the time until the filter is actually in use.</li>
       <li><b>Audio.</b> Pressure at the selected monitoring microphone, band-passed 200–800 Hz (the control band), all clips with the same gain. Nothing else is processed.</li>
-      <li><b>Numbers.</b> Reduction = ratio of 200–800 Hz energy with ANC off and on, integrated uniformly over the motion. Each method is compared with the ANC-off run of the same day.</li>
+      <li><b>Numbers.</b> Levels are sound pressure levels of the 200–800 Hz band in dB re 20 µPa (dB SPL), unweighted: no A-weighting is applied, so they are not dB(A) values.
+        Reduction (dB) = ratio of 200–800 Hz energy with ANC off and on, integrated uniformly over the motion, i.e. the drop of that band level. Each method is compared with the ANC-off run of the same day.</li>
       <li><b>Dates.</b> ANC off and both SFANC methods were recorded on <span id="dateA"></span>; the fixed filter and the adaptive controller on <span id="dateB"></span>, with the rig unchanged
         (channel, alignment and static checks agreed on both days). One recording per condition, none selected.</li>
       <li><b>Real noises.</b> Engine, aircraft, motorbike and SUV pass-by recordings, band-limited to 200–800 Hz before playback, source moving at 400 mm/s.</li>
