@@ -203,7 +203,7 @@
       chart.append(el('line', { x1: CH.l, x2: CH.w - CH.r, y1: cy(v), y2: cy(v), class: 'gridl' }));
       chart.append(el('text', { x: CH.l - 8, y: cy(v) + 4, 'text-anchor': 'end' }, String(v)));
     }
-    chart.append(el('text', { x: 6, y: 16 }, 'dB SPL'));
+    chart.append(el('text', { x: 6, y: 16 }, 'dB SPL, unweighted'));
     const step = T > 16 ? 4 : 2;
     for (let s = 0; s <= T; s += step) chart.append(el('text', { x: cx(s), y: CH.h - 12, 'text-anchor': 'middle' }, `${s} s`));
     chart.append(el('line', { x1: cx(cond.dur), x2: cx(cond.dur), y1: CH.t, y2: CH.h - CH.b, class: 'stopl' }));

@@ -31,7 +31,8 @@ The schematic shows the source moving along the rail and the filter in use; the 
   and 4 real noises (engine, aircraft, motorbike, SUV pass-by) at 400 mm/s. 5 methods × 6 microphones = 330 clips.
 - Every clip is the pressure measured at a monitoring microphone that the controller does not use, band-passed to the control band (200–800 Hz),
   16 kHz MP3, starting at the moment the source starts moving. All clips share one gain, so level differences between clips are the measured ones.
-- Reductions are ratios of 200–800 Hz energy with ANC off and on, integrated uniformly over the motion, each method against the ANC-off run of the same day.
+- Levels on the page are sound pressure levels of the 200–800 Hz band in dB re 20 µPa (dB SPL), unweighted: nothing is A-weighted, so they are not dB(A) values.
+- Reductions (dB) are ratios of 200–800 Hz energy with ANC off and on, integrated uniformly over the motion, each method against the ANC-off run of the same day.
 - ANC off and both SFANC methods were recorded on 2026-12-19 (one filter decision every 0.25 s); the fixed filter and the adaptive controller on 2026-12-18 with the rig unchanged.
   One recording per condition, none selected.
 
