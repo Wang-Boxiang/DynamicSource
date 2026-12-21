@@ -27,7 +27,7 @@ The schematic shows the source moving along the rail and the filter in use; the 
 
 ## About the recordings
 
-- 11 conditions: band-limited white noise on 7 trajectories (200, 300, 400, 500 mm/s, accelerating, decelerating, mid-way reversal),
+- 11 conditions: broadband noise (random noise band-limited to 200–800 Hz) on 7 trajectories (200, 300, 400, 500 mm/s, accelerating, decelerating, mid-way reversal),
   and 4 real noises (engine, aircraft, motorbike, SUV pass-by) at 400 mm/s. 5 methods × 6 microphones = 330 clips.
 - Every clip is the pressure measured at a monitoring microphone that the controller does not use, band-passed to the control band (200–800 Hz),
   16 kHz MP3, starting at the moment the source starts moving. The page plays each clip up to the moment the source stops, the span the reductions are computed over

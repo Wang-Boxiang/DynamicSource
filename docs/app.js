@@ -10,7 +10,7 @@
     { id: 'nopred', short: 'Without prediction', name: 'SFANC without prediction', desc: 'picks the filter for where the source was heard', color: '--m-nopred' },
     { id: 'pred', short: 'Predictive spatial', name: 'Predictive spatial SFANC', desc: 'picks the filter for where the source will be', color: '--m-pred' },
   ];
-  const NOISE = { white: 'White noise', engine: 'Engine', aircraft: 'Aircraft', motorbike: 'Motorbike', suv: 'SUV pass-by' };
+  const NOISE = { white: 'Broadband noise, 200–800 Hz', engine: 'Engine', aircraft: 'Aircraft', motorbike: 'Motorbike', suv: 'SUV pass-by' };
   const TRAJ = {
     v200: ['200 mm/s', '−1000 → +1000 → −1000 mm at a constant 200 mm/s.'],
     v300: ['300 mm/s', '−1000 → +1000 → −1000 mm at a constant 300 mm/s.'],
