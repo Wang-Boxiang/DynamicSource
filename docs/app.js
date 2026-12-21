@@ -197,7 +197,8 @@
   const cy = (v) => CH.t + (1 - (v - yLo) / (yHi - yLo)) * (CH.h - CH.t - CH.b);
   function drawChart() {
     chart.replaceChildren();
-    const all = METHODS.flatMap((m) => cond.level[m.id][state.mic]);
+    const nT = Math.round(T / cond.frame);
+    const all = METHODS.flatMap((m) => cond.level[m.id][state.mic].slice(0, nT));
     yLo = Math.floor((Math.min(...all) - 1) / 5) * 5; yHi = Math.ceil((Math.max(...all) + 1) / 5) * 5;
     for (let v = yLo; v <= yHi; v += 5) {
       chart.append(el('line', { x1: CH.l, x2: CH.w - CH.r, y1: cy(v), y2: cy(v), class: 'gridl' }));
@@ -206,11 +207,9 @@
     chart.append(el('text', { x: 6, y: 16 }, 'dB SPL, unweighted'));
     const step = T > 16 ? 4 : 2;
     for (let s = 0; s <= T; s += step) chart.append(el('text', { x: cx(s), y: CH.h - 12, 'text-anchor': 'middle' }, `${s} s`));
-    chart.append(el('line', { x1: cx(cond.dur), x2: cx(cond.dur), y1: CH.t, y2: CH.h - CH.b, class: 'stopl' }));
-    chart.append(el('text', { x: cx(cond.dur) - 6, y: CH.t + 12, 'text-anchor': 'end' }, 'source stops'));
     const order = METHODS.filter((m) => m.id !== state.method).concat(METHODS.filter((m) => m.id === state.method));
     for (const m of order) {
-      const v = cond.level[m.id][state.mic];
+      const v = cond.level[m.id][state.mic].slice(0, nT);
       let d = `M${cx(0)},${cy(v[0])}`;
       for (let i = 0; i < v.length; i++) d += `V${cy(v[i]).toFixed(1)}H${cx(Math.min((i + 1) * cond.frame, T)).toFixed(1)}`;
       const p = el('path', { d, class: `ln${m.id === state.method ? ' sel' : ''}${m.id === 'off' ? ' off' : ''}` });
@@ -222,7 +221,7 @@
   }
   function drawHead(t) {
     head.setAttribute('x1', cx(t)); head.setAttribute('x2', cx(t));
-    const i = Math.min(Math.floor(t / cond.frame), cond.level.off[state.mic].length - 1);
+    const i = Math.min(Math.floor(t / cond.frame), Math.round(T / cond.frame) - 1);
     const a = cond.level.off[state.mic][i], b = cond.level[state.method][state.mic][i];
     const t0 = i * cond.frame, span = `${t0.toFixed(2)}–${(t0 + cond.frame).toFixed(2)} s`;
     let s = `${span} · ANC off ${a.toFixed(1)} dB SPL`;
@@ -316,7 +315,7 @@
     if (playing) { playing = false; stopSource(); }
     pausedAt = 0;
     cond = data.conditions[key()];
-    T = cond.dur + cond.post;
+    T = cond.dur;      // play and draw up to the moment the source stops (the files run cond.post longer; reductions are start-to-stop)
     $('scrub').max = T; $('tDur').textContent = `${T.toFixed(1)} s`;
     drawChart(); drawBars(); ui(); frame();
     load().then(() => { if (wasPlaying && buffers()) play(); });
