@@ -7,7 +7,7 @@
     { id: 'off', name: 'ANC off', desc: 'control loudspeakers silent', color: '--m-off' },
     { id: 'fix5', name: 'Fixed filter', desc: 'one filter, trained with the source at the centre', color: '--m-fix5' },
     { id: 'adapt', name: 'Adaptive LMS', desc: 'adapts from zero while the source moves', color: '--m-adapt' },
-    { id: 'nopred', short: 'Without prediction', name: 'SFANC without prediction', desc: 'picks the filter for where the source was heard', color: '--m-nopred' },
+    { id: 'nopred', short: 'Non-predictive spatial', name: 'Non-predictive spatial SFANC', desc: 'picks the filter for where the source was heard', color: '--m-nopred' },
     { id: 'pred', short: 'Predictive spatial', name: 'Predictive spatial SFANC', desc: 'picks the filter for where the source will be', color: '--m-pred' },
   ];
   const NOISE = { white: 'Broadband noise, 200–800 Hz', engine: 'Engine', aircraft: 'Aircraft', motorbike: 'Motorbike', suv: 'SUV pass-by' };

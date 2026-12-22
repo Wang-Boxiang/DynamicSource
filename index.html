@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Predictive spatial SFANC demo</title>
 <meta name="description" content="Listen to active noise control of a moving noise source through an open window: recordings at six monitoring microphones, five control methods.">
-<link rel="stylesheet" href="style.css?v=20261221">
+<link rel="stylesheet" href="style.css?v=20261222">
 </head>
 <body>
 <header class="wrap">
@@ -107,7 +107,7 @@
       <li><b>Source.</b> A loudspeaker on a linear rail parallel to the window, 0.95 m away, travelling between −1000 and +1000 mm.</li>
       <li><b>Methods.</b> <i>Fixed filter</i>: one control filter trained with the source at the centre. <i>Adaptive</i>: multichannel adjoint LMS, starting from zero when the source starts moving.
         <i>SFANC</i>: a bank of 11 pre-trained filters (one per 200 mm of rail); a neural network listening to the reference microphones selects one every 0.25 s.
-        <i>SFANC without prediction</i> selects the filter for where the source was heard; <i>predictive spatial SFANC</i> selects the filter for where the source will be 0.25 s later,
+        <i>Non-predictive spatial SFANC</i> selects the filter for where the source was heard; <i>predictive spatial SFANC</i> selects the filter for where the source will be 0.25 s later,
         which covers the time until the filter is actually in use.</li>
       <li><b>Audio.</b> Pressure at the selected monitoring microphone, band-passed 200–800 Hz (the control band), all clips with the same gain. Nothing else is processed.</li>
       <li><b>Numbers.</b> Levels are sound pressure levels of the 200–800 Hz band in dB re 20 µPa (dB SPL), unweighted: no A-weighting is applied, so they are not dB(A) values.
@@ -123,6 +123,6 @@
 <footer class="wrap">
   <p>Demo page for the paper “Predictive spatial selective fixed-filter active noise control for a moving noise source behind an open window” (working title).</p>
 </footer>
-<script src="app.js?v=20261221"></script>
+<script src="app.js?v=20261222"></script>
 </body>
 </html>
