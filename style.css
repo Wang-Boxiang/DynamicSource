@@ -124,3 +124,9 @@ footer { padding: 18px 16px 40px; color: var(--ink2); font-size: 13px; }
 #chart .stopl { stroke: var(--ink2); stroke-width: 1; stroke-dasharray: 3 4; }
 .microw { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; font-size: 13.5px; color: var(--ink2); }
 .microw .seg button { padding: 5px 11px; }
+
+/* videos */
+.videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 12px; }
+.videos figure { margin: 0; }
+.videos video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; }
+.videos figcaption { margin-top: 6px; font-size: 0.9rem; opacity: 0.8; }
